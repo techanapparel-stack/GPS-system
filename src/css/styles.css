@@ -1,0 +1,310 @@
+@import "tailwindcss";
+
+:root {
+  --techna-blue: #0B5CAD;
+  --techna-white: #FFFFFF;
+  --techna-yellow: #FFD500;
+  --techna-ink: #0A1628;
+  --techna-border: rgba(11, 92, 173, 0.16);
+  --techna-soft-blue: rgba(11, 92, 173, 0.06);
+  --techna-soft-yellow: rgba(255, 213, 0, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--techna-white);
+  color: var(--techna-ink);
+  font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  text-wrap: balance;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Strictly Brand Colors Helpers */
+.bg-techna-blue { background-color: #0B5CAD; }
+.text-techna-blue { color: #0B5CAD; }
+.border-techna-blue { border-color: #0B5CAD; }
+
+.bg-techna-yellow { background-color: #FFD500; }
+.text-techna-yellow { color: #FFD500; }
+.border-techna-yellow { border-color: #FFD500; }
+
+.bg-techna-white { background-color: #FFFFFF; }
+.text-techna-white { color: #FFFFFF; }
+
+/* Card Architecture - Single-elevation rounded cards */
+.techna-card {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(11, 92, 173, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(11, 92, 173, 0.05);
+}
+
+/* Primary Buttons */
+.btn-yellow {
+  background-color: #FFD500;
+  color: #000000;
+  font-weight: 700;
+  border: 2px solid #FFD500;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+}
+.btn-yellow:hover {
+  opacity: 0.92;
+}
+.btn-yellow:active {
+  transform: scale(0.97);
+}
+
+.btn-blue {
+  background-color: #0B5CAD;
+  color: #FFFFFF;
+  font-weight: 700;
+  border: 2px solid #0B5CAD;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.15s ease;
+}
+.btn-blue:hover {
+  opacity: 0.92;
+}
+.btn-blue:active {
+  transform: scale(0.97);
+}
+
+.btn-white-outline {
+  background-color: #FFFFFF;
+  color: #0B5CAD;
+  font-weight: 700;
+  border: 2px solid #0B5CAD;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease;
+}
+.btn-white-outline:hover {
+  background-color: rgba(11, 92, 173, 0.06);
+}
+.btn-white-outline:active {
+  transform: scale(0.97);
+}
+
+/* Big SOS Button & Radial Hold Progress */
+.sos-btn-wrapper {
+  position: relative;
+  width: 210px;
+  height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  margin-right: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.sos-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.sos-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 8;
+}
+
+.sos-ring-progress {
+  fill: none;
+  stroke: #FFD500;
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 603;
+  stroke-dashoffset: 603;
+  transition: stroke-dashoffset 0.05s linear;
+}
+
+.sos-circle-btn {
+  width: 180px;
+  height: 180px;
+  border-radius: 9999px;
+  background-color: #FFD500;
+  color: #000000;
+  border: 5px solid #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.sos-circle-btn:active,
+.sos-circle-btn.is-holding {
+  transform: scale(0.95);
+}
+
+.sos-circle-btn.is-active {
+  animation: sosPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes sosPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 213, 0, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 0 18px rgba(255, 213, 0, 0);
+  }
+}
+
+/* Emergency Alert Bar Flash */
+@keyframes alertFlash {
+  0%, 100% {
+    background-color: #FFD500;
+    color: #000000;
+  }
+  50% {
+    background-color: #FFFFFF;
+    color: #0B5CAD;
+  }
+}
+
+.alert-flash-bar {
+  animation: alertFlash 1.8s ease-in-out infinite;
+  border: 2px solid #FFD500;
+}
+
+/* Live Pulsing Telemetry Dot (Reserved strictly for active live SOS / telemetry) */
+@keyframes liveDotPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.65;
+  }
+}
+
+.live-telemetry-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: #FFD500;
+  border: 2px solid #0B5CAD;
+  display: inline-block;
+  animation: liveDotPulse 1.2s ease-in-out infinite;
+}
+
+/* Leaflet Overrides & Custom Markers */
+.leaflet-container {
+  font-family: 'Public Sans', system-ui, sans-serif;
+  z-index: 1;
+}
+
+.techna-marker-reset {
+  background: transparent;
+  border: none;
+}
+
+.techna-person-pin {
+  width: 38px;
+  height: 38px;
+  border-radius: 9999px;
+  background-color: #FFD500;
+  border: 3px solid #0B5CAD;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000000;
+  box-shadow: 0 4px 12px rgba(11, 92, 173, 0.35);
+  position: relative;
+}
+
+.techna-person-pin.is-sos::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 9999px;
+  border: 3px solid #FFD500;
+  animation: sosPulse 1.2s ease-out infinite;
+}
+
+.techna-vehicle-pin {
+  padding: 4px 8px;
+  min-width: 44px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: #0B5CAD;
+  border: 2.5px solid #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(11, 92, 173, 0.35);
+}
+
+.techna-distance-tag {
+  background-color: #FFD500;
+  color: #000000;
+  border: 1.5px solid #0B5CAD;
+  border-radius: 9999px;
+  padding: 2px 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.techna-vehicle-label {
+  background-color: #FFFFFF;
+  color: #0B5CAD;
+  border: 1.5px solid #0B5CAD;
+  border-radius: 8px;
+  padding: 2px 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(11, 92, 173, 0.18);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .sos-circle-btn.is-active,
+  .alert-flash-bar,
+  .live-telemetry-dot,
+  .techna-person-pin.is-sos::after {
+    animation: none;
+  }
+}

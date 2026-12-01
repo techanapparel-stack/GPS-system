@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechNa Security Control Room — CONTROL ROOM - SECURITY</title>
+    <meta
+      name="description"
+      content="TechNa Security Company Control Room Dashboard. Monitor live Bloemfontein alerts, registered users, and dispatch the nearest responder vehicle."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/styles.css" />
+  </head>
+  <body class="bg-white text-[#0A1628] min-h-screen flex flex-col">
+    <!-- TOP HEADER BAR WITH ONLY 2 MAIN TABS ALWAYS VISIBLE -->
+    <header class="sticky top-0 z-40 bg-[#0B5CAD] text-white border-b border-white/15">
+      <div class="max-w-[1440px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 shrink-0">
+          <button
+            id="mobile-sidebar-toggle"
+            type="button"
+            aria-label="Open control room menu"
+            class="hidden lg:hidden min-h-[38px] min-w-[38px] rounded-xl border border-white/30 text-white flex items-center justify-center cursor-pointer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <a href="/dashboard.html" class="font-display text-2xl font-extrabold tracking-tight text-white whitespace-nowrap shrink-0">
+            TechNa
+          </a>
+        </div>
+
+        <nav aria-label="Primary Tabs" class="flex items-center gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center">
+          <a
+            href="/index.html"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white/10 text-white border-2 border-white/25 hover:border-[#FFD500] whitespace-nowrap shrink-0"
+          >
+            I NEED HELP - USER
+          </a>
+          <a
+            href="/dashboard.html"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#FFD500] text-black border-2 border-[#FFD500] whitespace-nowrap shrink-0"
+          >
+            CONTROL ROOM - SECURITY
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0 order-2 sm:order-3">
+          <button
+            id="lock-control-room-btn"
+            type="button"
+            class="hidden px-3 py-1.5 rounded-xl border border-white/40 text-white text-xs font-bold hover:bg-white/10 whitespace-nowrap cursor-pointer"
+          >
+            Lock Room
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ACCESS GATE (SECURITY PERSONNEL ONLY) -->
+    <section
+      id="control-room-gate"
+      aria-labelledby="gate-heading"
+      class="flex-1 flex items-center justify-center p-4 sm:p-8 bg-white"
+    >
+      <div class="techna-card border-2 border-[#0B5CAD] max-w-md w-full p-6 sm:p-8 space-y-5">
+        <div class="space-y-2">
+          <p class="font-mono-num text-xs font-bold text-[#0B5CAD] tracking-wider">
+            SECURITY PERSONNEL ACCESS GATE
+          </p>
+          <h1 id="gate-heading" class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B5CAD]">
+            Control Room Sign-In
+          </h1>
+          <p class="text-sm text-[#0A1628]/80">
+            Enter your Organization Code and Operator PIN to view live alerts, all users, and dispatch vehicles.
+          </p>
+        </div>
+
+        <form id="control-room-auth-form" class="space-y-4">
+          <label class="block space-y-1">
+            <span class="text-xs font-bold text-[#0B5CAD]">Organization Code</span>
+            <input
+              id="gate-org-code"
+              type="text"
+              required
+              placeholder="e.g. TECHNA-BFN"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#0B5CAD]/30 font-mono-num text-sm font-bold uppercase focus:outline-none focus:border-[#0B5CAD]"
+            />
+          </label>
+
+          <label class="block space-y-1">
+            <span class="text-xs font-bold text-[#0B5CAD]">Operator PIN</span>
+            <input
+              id="gate-pin"
+              type="password"
+              inputmode="numeric"
+              required
+              placeholder="Enter 4-digit PIN"
+              class="w-full min-h-[46px] px-3.5 py-2.5 rounded-xl border border-[#0B5CAD]/30 font-mono-num text-sm font-bold focus:outline-none focus:border-[#0B5CAD]"
+            />
+          </label>
+
+          <p
+            id="gate-error-msg"
+            role="alert"
+            class="hidden bg-[#FFD500] text-black font-bold text-xs sm:text-sm px-3.5 py-2.5 rounded-xl border border-black"
+          >
+            Access Denied - Security Personnel Only
+          </p>
+
+          <button
+            type="submit"
+            class="btn-yellow w-full min-h-[48px] rounded-xl text-sm sm:text-base cursor-pointer"
+          >
+            UNLOCK CONTROL ROOM
+          </button>
+        </form>
+
+        <div class="rounded-xl bg-[#0B5CAD]/5 border border-[#0B5CAD]/15 p-3 text-xs text-[#0B5CAD] font-mono-num">
+          Demo Credentials · Org Code: <strong>TECHNA-BFN</strong> · PIN: <strong>1234</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED CONTROL ROOM WORKSPACE (HIDDEN UNTIL UNLOCKED) -->
+    <div id="control-room-workspace" class="hidden flex-1 max-w-[1440px] w-full mx-auto flex relative">
+      <!-- LEFT SIDEBAR IN ROYAL BLUE #0B5CAD -->
+      <aside
+        id="dashboard-sidebar"
+        class="hidden lg:flex lg:flex-col w-60 shrink-0 bg-[#0B5CAD] text-white p-5 space-y-6"
+      >
+        <div>
+          <p class="font-mono-num text-xs font-bold text-[#FFD500] tracking-wider">CONTROL ROOM</p>
+          <p class="text-xs text-white/80 mt-1">TECHNA-BFN · Bloemfontein HQ</p>
+        </div>
+
+        <nav aria-label="Dashboard sections" class="flex flex-col space-y-1.5 text-sm font-semibold">
+          <a href="#section-live-map" class="sidebar-link px-3.5 py-2.5 rounded-xl bg-white/15 text-[#FFD500]">
+            Live Map
+          </a>
+          <a href="#section-nearby-finder" class="sidebar-link px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">
+            Active Alerts
+          </a>
+          <a href="#section-active-users" class="sidebar-link px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">
+            All Users
+          </a>
+          <a href="#section-my-vehicles" class="sidebar-link px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">
+            My Vehicles
+          </a>
+          <a href="#section-on-duty" class="sidebar-link px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">
+            Who Is On Duty
+          </a>
+          <a href="#section-history" class="sidebar-link px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">
+            History
+          </a>
+          <a href="#section-geofence" class="sidebar-link px-3.5 py-2.5 rounded-xl hover:bg-white/10 transition-colors">
+            Geofence Alerts
+          </a>
+        </nav>
+
+        <div class="mt-auto rounded-2xl bg-white/10 p-4 space-y-2">
+          <p class="font-display text-sm font-extrabold text-[#FFD500]">HELP IS ALWAYS NEAR.</p>
+          <p class="text-xs text-white/85">
+            Rooted in Fashion, Powered by Technology. Live updates every 3 seconds.
+          </p>
+        </div>
+      </aside>
+
+      <!-- MOBILE SIDEBAR OVERLAY -->
+      <div
+        id="mobile-sidebar-drawer"
+        class="hidden fixed inset-0 z-50 lg:hidden bg-black/50"
+      >
+        <div class="w-64 h-full bg-[#0B5CAD] text-white p-5 flex flex-col space-y-5">
+          <div class="flex items-center justify-between">
+            <span class="font-display text-xl font-extrabold text-[#FFD500]">Control Room</span>
+            <button id="close-mobile-sidebar" type="button" class="text-white text-sm font-bold px-2 py-1">
+              Close
+            </button>
+          </div>
+          <nav class="flex flex-col space-y-1.5 text-sm font-semibold">
+            <a href="#section-live-map" class="mobile-nav-item px-3 py-2.5 rounded-xl bg-white/10">Live Map</a>
+            <a href="#section-nearby-finder" class="mobile-nav-item px-3 py-2.5 rounded-xl">Active Alerts</a>
+            <a href="#section-active-users" class="mobile-nav-item px-3 py-2.5 rounded-xl">All Users</a>
+            <a href="#section-my-vehicles" class="mobile-nav-item px-3 py-2.5 rounded-xl">My Vehicles</a>
+            <a href="#section-on-duty" class="mobile-nav-item px-3 py-2.5 rounded-xl">Who Is On Duty</a>
+            <a href="#section-history" class="mobile-nav-item px-3 py-2.5 rounded-xl">History</a>
+            <a href="#section-geofence" class="mobile-nav-item px-3 py-2.5 rounded-xl">Geofence Alerts</a>
+          </nav>
+        </div>
+      </div>
+
+      <!-- MAIN CONTROL ROOM WORKSPACE -->
+      <main class="flex-1 min-w-0 p-4 sm:p-6 space-y-6 bg-white">
+        <!-- 1. TOP ALERT BAR -->
+        <section
+          id="top-alert-bar"
+          aria-live="assertive"
+          class="alert-flash-bar rounded-2xl p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3"
+        >
+          <div class="flex items-center gap-3">
+            <span class="live-telemetry-dot shrink-0" aria-hidden="true"></span>
+            <p id="top-alert-text" class="font-display font-extrabold text-sm sm:text-base">
+              ACTIVE EMERGENCY - Loading...
+            </p>
+          </div>
+          <button
+            id="top-dispatch-now-btn"
+            type="button"
+            class="btn-yellow min-h-[44px] px-5 py-2 rounded-xl text-sm whitespace-nowrap shrink-0 cursor-pointer border-2 border-black"
+          >
+            DISPATCH NOW
+          </button>
+        </section>
+
+        <!-- 2. TOP STATS CARDS -->
+        <section aria-label="Control Room Summary" class="grid grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="techna-card p-4 sm:p-5 space-y-1">
+            <p class="text-xs font-bold text-[#0A1628]/70">Active Emergencies</p>
+            <p id="stat-active-emergencies" class="font-display font-mono-num text-3xl sm:text-4xl font-extrabold text-[#0B5CAD]">
+              1
+            </p>
+          </div>
+          <div class="techna-card p-4 sm:p-5 space-y-1">
+            <p class="text-xs font-bold text-[#0A1628]/70">Users Online Now</p>
+            <p id="stat-users-online" class="font-display font-mono-num text-3xl sm:text-4xl font-extrabold text-[#0B5CAD]">
+              148
+            </p>
+          </div>
+          <div class="techna-card p-4 sm:p-5 space-y-1">
+            <p class="text-xs font-bold text-[#0A1628]/70">Vehicles Online</p>
+            <p id="stat-vehicles-online" class="font-display font-mono-num text-3xl sm:text-4xl font-extrabold text-[#0B5CAD]">
+              12
+            </p>
+          </div>
+          <div class="techna-card p-4 sm:p-5 space-y-1">
+            <p class="text-xs font-bold text-[#0A1628]/70">Avg Response Time Today</p>
+            <p id="stat-avg-response" class="font-display font-mono-num text-3xl sm:text-4xl font-extrabold text-[#0B5CAD]">
+              6 mins
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. LIVE MAP - MAIN FEATURE -->
+        <section id="section-live-map" class="techna-card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+            <div>
+              <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[#0B5CAD]">
+                Live Bloemfontein Dispatch Map
+              </h1>
+              <p class="text-sm text-[#0A1628]/75">
+                All Users (Yellow Pins) + All Security Vehicles (Blue Cars). Click a user to rank 3 nearest vehicles.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-filter="all" class="map-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#0B5CAD] text-white cursor-pointer whitespace-nowrap">
+                Show All
+              </button>
+              <button type="button" data-filter="emergencies" class="map-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#0B5CAD]/25 text-[#0B5CAD] bg-white cursor-pointer whitespace-nowrap">
+                Emergencies Only
+              </button>
+              <button type="button" data-filter="available" class="map-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-xl text-xs font-bold border border-[#0B5CAD]/25 text-[#0B5CAD] bg-white cursor-pointer whitespace-nowrap">
+                Available Vehicles
+              </button>
+
+              <select
+                id="map-area-select"
+                aria-label="Filter by Bloemfontein area"
+                class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-bold border border-[#0B5CAD]/30 text-[#0B5CAD] bg-white cursor-pointer"
+              >
+                <option value="All">My Area: All Bloemfontein</option>
+                <option value="Bloemfontein CBD">My Area: Bloemfontein CBD</option>
+                <option value="Universitas">My Area: Universitas</option>
+                <option value="Westdene">My Area: Westdene</option>
+                <option value="Langenhoven Park">My Area: Langenhoven Park</option>
+              </select>
+            </div>
+          </div>
+
+          <div
+            id="control-room-map"
+            class="w-full h-[380px] sm:h-[460px] rounded-2xl border border-[#0B5CAD]/20 overflow-hidden"
+          ></div>
+        </section>
+
+        <!-- 4. NEARBY HELP FINDER -->
+        <section id="section-nearby-finder" class="techna-card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0B5CAD]">
+                Nearby Help Finder
+              </h2>
+              <p id="nearby-target-label" class="text-sm text-[#0A1628]/80">
+                Select a user on the map or table to calculate 3 nearest vehicles via Haversine.
+              </p>
+            </div>
+            <div id="alert-resolution-actions" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[640px]">
+              <thead>
+                <tr class="border-b border-[#0B5CAD]/20 text-xs font-bold text-[#0B5CAD]">
+                  <th class="py-2.5 pr-3">Rank</th>
+                  <th class="py-2.5 pr-3">Vehicle</th>
+                  <th class="py-2.5 pr-3">Driver</th>
+                  <th class="py-2.5 pr-3">Distance (km)</th>
+                  <th class="py-2.5 pr-3">ETA (mins)</th>
+                  <th class="py-2.5 pr-3">Status</th>
+                  <th class="py-2.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="nearby-finder-tbody" class="text-sm divide-y divide-[#0B5CAD]/10"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5. ALL USERS TABLE (SEARCHABLE BY TECHNA ID OR NAME) -->
+        <section id="section-active-users" class="techna-card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0B5CAD]">
+                All Users
+              </h2>
+              <p class="text-xs font-semibold text-[#0B5CAD]">
+                Search by TechNa ID or Name · Click VIEW ON MAP to compute nearest 3 vehicles
+              </p>
+            </div>
+
+            <input
+              id="users-search-input"
+              type="search"
+              placeholder="Search TechNa ID (TN-847291) or Name..."
+              aria-label="Search users by TechNa ID or Name"
+              class="w-full sm:w-80 min-h-[42px] px-3.5 py-2 rounded-xl border border-[#0B5CAD]/30 text-sm focus:outline-none focus:border-[#0B5CAD]"
+            />
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[840px]">
+              <thead>
+                <tr class="border-b border-[#0B5CAD]/20 text-xs font-bold text-[#0B5CAD]">
+                  <th class="py-2.5 pr-3">TechNa ID</th>
+                  <th class="py-2.5 pr-3">Name</th>
+                  <th class="py-2.5 pr-3">Area</th>
+                  <th class="py-2.5 pr-3">Device</th>
+                  <th class="py-2.5 pr-3">Battery</th>
+                  <th class="py-2.5 pr-3">Last Seen</th>
+                  <th class="py-2.5 pr-3">Emergency Type</th>
+                  <th class="py-2.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody id="active-users-tbody" class="text-sm divide-y divide-[#0B5CAD]/10"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 6. MY VEHICLES TABLE + REGISTER VEHICLE DEVICE FORM -->
+        <section id="section-my-vehicles" class="techna-card p-4 sm:p-6 space-y-6">
+          <div class="space-y-4">
+            <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0B5CAD]">
+              My Vehicles
+            </h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[780px]">
+                <thead>
+                  <tr class="border-b border-[#0B5CAD]/20 text-xs font-bold text-[#0B5CAD]">
+                    <th class="py-2.5 pr-3">Vehicle ID</th>
+                    <th class="py-2.5 pr-3">Driver</th>
+                    <th class="py-2.5 pr-3">Location</th>
+                    <th class="py-2.5 pr-3">Speed</th>
+                    <th class="py-2.5 pr-3">Fuel / Battery</th>
+                    <th class="py-2.5 pr-3">Status</th>
+                    <th class="py-2.5 text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="vehicles-tbody" class="text-sm divide-y divide-[#0B5CAD]/10"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- REGISTER VEHICLE DEVICE FORM -->
+          <div class="border-t border-[#0B5CAD]/15 pt-5 space-y-3">
+            <h3 class="font-display text-lg font-extrabold text-[#0B5CAD]">
+              Register Vehicle Device
+            </h3>
+            <form id="register-vehicle-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+              <label class="block space-y-1">
+                <span class="text-xs font-bold text-[#0B5CAD]">Vehicle ID</span>
+                <input
+                  id="veh-reg-id"
+                  type="text"
+                  required
+                  placeholder="Vehicle 12"
+                  class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#0B5CAD]/30 text-sm focus:outline-none focus:border-[#0B5CAD]"
+                />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs font-bold text-[#0B5CAD]">Driver Name</span>
+                <input
+                  id="veh-reg-driver"
+                  type="text"
+                  required
+                  placeholder="Tshepo R."
+                  class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#0B5CAD]/30 text-sm focus:outline-none focus:border-[#0B5CAD]"
+                />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs font-bold text-[#0B5CAD]">Driver Phone</span>
+                <input
+                  id="veh-reg-phone"
+                  type="tel"
+                  required
+                  placeholder="071 800 0012"
+                  class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#0B5CAD]/30 text-sm focus:outline-none focus:border-[#0B5CAD]"
+                />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs font-bold text-[#0B5CAD]">Plate Number</span>
+                <input
+                  id="veh-reg-plate"
+                  type="text"
+                  required
+                  placeholder="FGT 120 FS"
+                  class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#0B5CAD]/30 font-mono-num text-sm uppercase focus:outline-none focus:border-[#0B5CAD]"
+                />
+              </label>
+              <label class="block space-y-1">
+                <span class="text-xs font-bold text-[#0B5CAD]">Device Serial</span>
+                <input
+                  id="veh-reg-serial"
+                  type="text"
+                  required
+                  placeholder="TN-VEH-1208"
+                  class="w-full min-h-[42px] px-3 py-2 rounded-xl border border-[#0B5CAD]/30 font-mono-num text-sm uppercase focus:outline-none focus:border-[#0B5CAD]"
+                />
+              </label>
+              <button
+                type="submit"
+                class="btn-yellow min-h-[42px] px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer whitespace-nowrap"
+              >
+                REGISTER VEHICLE DEVICE
+              </button>
+            </form>
+            <p id="veh-reg-feedback" class="text-xs font-bold text-[#0B5CAD]"></p>
+          </div>
+        </section>
+
+        <!-- WHO IS ON DUTY ROSTER -->
+        <section id="section-on-duty" class="techna-card p-4 sm:p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-[#0B5CAD]">
+                Who Is On Duty
+              </h2>
+              <p class="text-sm text-[#0A1628]/75">
+                Live shift roster and vehicle assignment for active security officers.
+              </p>
+            </div>
+            <div class="flex items-center gap-3 font-mono-num text-xs sm:text-sm font-bold">
+              <span id="duty-count-on" class="bg-[#FFD500] text-black px-3 py-1.5 rounded-xl">
+                On Duty Now: 8
+              </span>
+              <span id="duty-count-off" class="border border-[#0B5CAD]/30 text-[#0B5CAD] px-3 py-1.5 rounded-xl">
+                Off Duty: 4
+              </span>
+            </div>
+          </div>
+
+          <div id="duty-roster-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5"></div>
+        </section>
+
+        <!-- 7. DISPATCH HISTORY & 8. GEOFENCE ALERTS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <section id="section-history" class="lg:col-span-7 techna-card p-4 sm:p-6 space-y-4">
+            <h2 class="font-display text-xl font-extrabold text-[#0B5CAD]">
+              Dispatch History
+            </h2>
+            <div id="dispatch-history-list" class="divide-y divide-[#0B5CAD]/10 text-sm"></div>
+          </section>
+
+          <section id="section-geofence" class="lg:col-span-5 techna-card p-4 sm:p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-display text-xl font-extrabold text-[#0B5CAD]">
+                Geofence Alerts
+              </h2>
+              <button
+                id="simulate-geofence-btn"
+                type="button"
+                class="btn-white-outline rounded-xl px-3 py-1.5 text-xs min-h-[34px] cursor-pointer"
+              >
+                Check Home Zones
+              </button>
+            </div>
+            <div id="geofence-alerts-list" class="space-y-3"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- MESSAGE DRIVER MODAL -->
+    <div id="dispatch-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl border-2 border-[#0B5CAD] max-w-md w-full p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="modal-title" class="font-display text-lg font-extrabold text-[#0B5CAD]">Message Driver</h3>
+          <button id="modal-close-btn" type="button" class="text-sm font-bold text-[#0B5CAD] px-2 py-1 cursor-pointer">
+            Close
+          </button>
+        </div>
+        <p id="modal-subtitle" class="text-sm text-[#0A1628]/80"></p>
+        <form id="modal-message-form" class="space-y-3">
+          <textarea
+            id="modal-message-input"
+            rows="3"
+            required
+            placeholder="Enter dispatch instruction for the unit..."
+            class="w-full rounded-xl border border-[#0B5CAD]/30 p-3 text-sm focus:outline-none focus:border-[#0B5CAD]"
+          ></textarea>
+          <button type="submit" class="btn-yellow w-full min-h-[44px] rounded-xl text-sm cursor-pointer">
+            SEND DISPATCH MESSAGE
+          </button>
+        </form>
+        <p id="modal-sent-feedback" class="hidden text-sm font-bold text-[#0B5CAD]"></p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/js/dashboard.js"></script>
+  </body>
+</html>

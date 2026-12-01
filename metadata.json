@@ -1,0 +1,6 @@
+{
+  "name": "TechNa GPS Security System",
+  "description": "Real-time emergency SOS and security dispatch platform in Bloemfontein, South Africa. Rooted in Fashion, Powered by Technology.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

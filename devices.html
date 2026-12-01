@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connect Your TechNa Devices — SOS Tag & Vehicle Unit</title>
+    <meta
+      name="description"
+      content="Pair your TechNa SOS Tag and connect TechNa Vehicle Units to the Bloemfontein live dispatch network."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/css/styles.css" />
+  </head>
+  <body class="bg-white text-[#0A1628] min-h-screen flex flex-col pb-16 md:pb-0">
+    <!-- TOP BAR WITH ONLY 2 MAIN TABS ALWAYS VISIBLE -->
+    <header class="sticky top-0 z-40 bg-white border-b border-[#0B5CAD]/15">
+      <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
+        <a
+          href="/index.html"
+          class="font-display text-2xl font-extrabold tracking-tight text-[#0B5CAD] whitespace-nowrap shrink-0"
+        >
+          TechNa
+        </a>
+
+        <nav aria-label="Primary Tabs" class="flex items-center gap-2 order-3 sm:order-2 w-full sm:w-auto justify-center">
+          <a
+            href="/index.html"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-[#0B5CAD] text-white border-2 border-[#0B5CAD] whitespace-nowrap shrink-0"
+          >
+            I NEED HELP - USER
+          </a>
+          <a
+            href="/dashboard.html"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-[#0B5CAD] border-2 border-[#0B5CAD]/30 hover:border-[#0B5CAD] whitespace-nowrap shrink-0"
+          >
+            CONTROL ROOM - SECURITY
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-3 shrink-0 order-2 sm:order-3">
+          <a
+            href="/index.html"
+            class="btn-yellow rounded-xl px-4 py-2 text-xs sm:text-sm min-h-[38px] inline-flex items-center whitespace-nowrap shrink-0"
+          >
+            Back to SOS
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-4 py-6 sm:py-10 space-y-8">
+      <!-- HERO TITLE -->
+      <section class="bg-[#0B5CAD] text-white rounded-3xl p-6 sm:p-10 space-y-3">
+        <p class="font-mono-num text-xs font-bold tracking-widest text-[#FFD500]">
+          HARDWARE &amp; APP SYNC · BLOEMFONTEIN
+        </p>
+        <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight">
+          CONNECT YOUR TECHNA DEVICES
+        </h1>
+        <p class="text-base sm:text-lg text-white/90 max-w-2xl">
+          Pair your wearable TechNa SOS Tag or register a security patrol Vehicle Unit so both appear on the live Bloemfontein dispatch map in seconds.
+        </p>
+      </section>
+
+      <!-- STEP 1 & STEP 2 HARDWARE CARDS -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+        <!-- STEP 1: TECHNA SOS TAG -->
+        <section aria-labelledby="step1-heading" class="techna-card p-5 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono-num text-xs font-bold text-[#0B5CAD]">STEP 1 · USER DEVICE</span>
+              <span
+                id="tag-pairing-status"
+                class="font-mono-num text-xs font-bold px-3 py-1 rounded-lg bg-[#FFD500] text-black"
+              >
+                Connected
+              </span>
+            </div>
+
+            <h2 id="step1-heading" class="font-display text-2xl font-extrabold text-[#0B5CAD]">
+              TechNa SOS Tag
+            </h2>
+
+            <div class="rounded-2xl overflow-hidden border border-[#0B5CAD]/15 bg-[#0B5CAD]/5 aspect-[4/3] flex items-center justify-center">
+              <img
+                src="/src/assets/images/techna_sos_tag_1796136086963.jpg"
+                alt="TechNa SOS Tag wearable keychain panic button in royal blue and electric yellow"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <p class="text-sm font-semibold text-[#0B5CAD]">
+              Bluetooth 5.0 · GPS · 30-day battery · Waterproof · 1-button SOS
+            </p>
+
+            <ol class="space-y-2 text-sm text-[#0A1628]">
+              <li><strong class="text-[#0B5CAD]">1.</strong> Turn on Tag (hold side button 3 seconds)</li>
+              <li><strong class="text-[#0B5CAD]">2.</strong> Allow Bluetooth access on your phone</li>
+              <li><strong class="text-[#0B5CAD]">3.</strong> Press <span class="font-bold">[PAIR]</span> below</li>
+              <li><strong class="text-[#0B5CAD]">4.</strong> Tag appears on map as Yellow Person Icon</li>
+            </ol>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button
+              id="pair-device-btn"
+              type="button"
+              class="btn-yellow min-h-[48px] px-6 py-3 rounded-xl text-sm cursor-pointer"
+            >
+              PAIR
+            </button>
+            <span id="pair-feedback" class="text-xs font-bold text-[#0B5CAD]"></span>
+          </div>
+        </section>
+
+        <!-- STEP 2: TECHNA VEHICLE UNIT -->
+        <section id="security-fleet" aria-labelledby="step2-heading" class="techna-card p-5 sm:p-7 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-mono-num text-xs font-bold text-[#0B5CAD]">STEP 2 · SECURITY DEVICE</span>
+              <span class="font-mono-num text-xs font-bold px-3 py-1 rounded-lg bg-[#0B5CAD] text-white">
+                4G Always On
+              </span>
+            </div>
+
+            <h2 id="step2-heading" class="font-display text-2xl font-extrabold text-[#0B5CAD]">
+              TechNa Vehicle Unit
+            </h2>
+
+            <div class="rounded-2xl overflow-hidden border border-[#0B5CAD]/15 bg-[#0B5CAD]/5 aspect-[4/3] flex items-center justify-center">
+              <img
+                src="/src/assets/images/techna_vehicle_unit_1796136086398.jpg"
+                alt="TechNa Vehicle Unit GPS tracker and dashcam telemetry unit in royal blue and electric yellow"
+                referrerpolicy="no-referrer"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <p class="text-sm font-semibold text-[#0B5CAD]">
+              4G + GPS · Always On · Dashcam Link · Panic Button for Driver
+            </p>
+
+            <ol class="space-y-2 text-sm text-[#0A1628]">
+              <li><strong class="text-[#0B5CAD]">1.</strong> Unit installed in patrol vehicle</li>
+              <li><strong class="text-[#0B5CAD]">2.</strong> Enter Vehicle ID</li>
+              <li><strong class="text-[#0B5CAD]">3.</strong> Press <span class="font-bold">[CONNECT VEHICLE]</span></li>
+              <li><strong class="text-[#0B5CAD]">4.</strong> Vehicle appears on map as Blue Car Icon</li>
+            </ol>
+          </div>
+
+          <form id="connect-vehicle-form" class="space-y-3 pt-2">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <input
+                id="vehicle-id-input"
+                type="text"
+                required
+                placeholder="e.g. Vehicle 12"
+                value="Vehicle 12"
+                aria-label="Vehicle ID"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0B5CAD]/30 text-sm focus:outline-none focus:border-[#0B5CAD]"
+              />
+              <input
+                id="vehicle-driver-input"
+                type="text"
+                required
+                placeholder="Driver Name"
+                value="Tshepo R."
+                aria-label="Driver Name"
+                class="min-h-[44px] px-3.5 py-2 rounded-xl border border-[#0B5CAD]/30 text-sm focus:outline-none focus:border-[#0B5CAD]"
+              />
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button
+                type="submit"
+                class="btn-yellow min-h-[48px] px-6 py-3 rounded-xl text-sm cursor-pointer"
+              >
+                CONNECT VEHICLE
+              </button>
+              <span id="vehicle-feedback" class="text-xs font-bold text-[#0B5CAD]"></span>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <!-- 3. LIVE TEST -->
+      <section aria-labelledby="live-test-heading" class="bg-[#0B5CAD] text-white rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <h2 id="live-test-heading" class="font-display text-2xl sm:text-3xl font-extrabold">
+            Live SOS Connection Test
+          </h2>
+          <p class="text-sm sm:text-base text-white/90">
+            Send a safe test signal to the Security Dashboard to verify your GPS location appears in 2 seconds without calling responders.
+          </p>
+          <p id="live-test-result" class="hidden font-mono-num text-sm font-bold text-[#FFD500] pt-1">
+            Test Successful - Your location was seen in 2 seconds
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <button
+            id="test-sos-btn"
+            type="button"
+            class="btn-yellow min-h-[50px] px-6 py-3 rounded-xl text-sm sm:text-base cursor-pointer whitespace-nowrap"
+          >
+            TEST MY SOS
+          </button>
+          <a
+            href="/dashboard.html"
+            class="min-h-[50px] px-5 py-3 rounded-xl border-2 border-white text-white font-bold text-sm inline-flex items-center hover:bg-white/10 transition-colors whitespace-nowrap"
+          >
+            View on Dashboard
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. MAP DEMO -->
+      <section aria-labelledby="map-demo-heading" class="techna-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 id="map-demo-heading" class="font-display text-xl sm:text-2xl font-extrabold text-[#0B5CAD]">
+              Live Bloemfontein Tracking Demo
+            </h2>
+            <p class="text-sm text-[#0A1628]/75">
+              Both icons update live every 3 seconds with Haversine distance calculation.
+            </p>
+          </div>
+          <div class="bg-[#FFD500] text-black font-mono-num text-xs sm:text-sm font-bold px-4 py-2 rounded-xl">
+            <span id="demo-distance-readout">Distance between Thandi and Vehicle 03: 1.2km</span>
+          </div>
+        </div>
+
+        <div
+          id="devices-demo-map"
+          class="w-full h-[340px] sm:h-[420px] rounded-2xl border border-[#0B5CAD]/20 overflow-hidden"
+        ></div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#0B5CAD] text-white mt-8">
+      <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+        <div class="space-y-1">
+          <p class="font-display text-lg font-extrabold">TechNa — Rooted in Fashion, Powered by Technology.</p>
+          <p class="text-sm text-white/85">HELP IS ALWAYS NEAR · Bloemfontein, South Africa</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 shrink-0">
+          <a
+            href="/dashboard.html"
+            class="text-xs font-semibold text-white/85 hover:text-[#FFD500] underline underline-offset-4 whitespace-nowrap"
+          >
+            Security Company Portal
+          </a>
+          <a
+            href="https://wa.me/27600000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-yellow min-h-[44px] px-5 py-2.5 rounded-xl text-sm inline-flex items-center justify-center whitespace-nowrap shrink-0"
+          >
+            WhatsApp Help
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/js/devices.js"></script>
+  </body>
+</html>
